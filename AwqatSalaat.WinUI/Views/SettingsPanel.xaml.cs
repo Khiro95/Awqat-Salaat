@@ -173,6 +173,12 @@ namespace AwqatSalaat.WinUI.Views
             }
 
             calculationSettings.Visibility = isQch || isCSV || isWaktuSolat || isDiyanet ? Visibility.Collapsed : Visibility.Visible;
+
+            // Only Al-Adhan, Salah Hour and the offline service let the high latitude rule be chosen
+            bool supportsHighLatitude = ViewModel.Realtime.Service == Data.PrayerTimesService.AlAdhan
+                || ViewModel.Realtime.Service == Data.PrayerTimesService.SalahHour
+                || ViewModel.Realtime.Service == Data.PrayerTimesService.Local;
+            highLatitudeSetting.Visibility = supportsHighLatitude ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private async Task TrySetGeolocation(bool notifyIfNotAllowed)
