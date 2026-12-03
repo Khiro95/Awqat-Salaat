@@ -244,6 +244,24 @@
   <data name="Data.JuristicSchool.Hanafi" xml:space="preserve">
     <value>Hanafi</value>
   </data>
+  <data name="UI.Settings.HighLatitude" xml:space="preserve">
+    <value>High latitude adjustment</value>
+  </data>
+  <data name="UI.Settings.HighLatitudeDescription" xml:space="preserve">
+    <value>How Fajr and Isha are estimated above about 48° latitude, where twilight can last all night in summer</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.Default" xml:space="preserve">
+    <value>Service default</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.MiddleOfTheNight" xml:space="preserve">
+    <value>Middle of the night</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.OneSeventh" xml:space="preserve">
+    <value>One seventh of the night</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.AngleBased" xml:space="preserve">
+    <value>Angle based</value>
+  </data>
   <data name="UI.Settings.Tabs.Service" xml:space="preserve">
     <value>Service</value>
   </data>
@@ -825,5 +843,23 @@ Make sure that Windows App Runtime Singleton v1.5 is installed.</value>
   </data>
   <data name="UI.Settings.ShowTrayIconDescription" xml:space="preserve">
     <value>The icon stays visible while the widget is hidden so you can show it again or quit.</value>
+  </data>
+  <data name="Data.PrayerTimesService.Diyanet" xml:space="preserve">
+    <value>Diyanet (Turkey)</value>
+  </data>
+  <data name="UI.Settings.DiyanetCountry" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="UI.Settings.DiyanetCity" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="UI.Settings.DiyanetDistrict" xml:space="preserve">
+    <value>District</value>
+  </data>
+  <data name="UI.Settings.DiyanetLocationDescription" xml:space="preserve">
+    <value>Choose your place from Diyanet&apos;s list of locations</value>
+  </data>
+  <data name="Dialog.MissingDiyanetDistrict" xml:space="preserve">
+    <value>Missing district.</value>
   </data>
 </root>

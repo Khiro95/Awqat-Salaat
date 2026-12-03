@@ -261,6 +261,24 @@
   <data name="Data.JuristicSchool.Hanafi" xml:space="preserve">
     <value>حەنەفی</value>
   </data>
+  <data name="UI.Settings.HighLatitude" xml:space="preserve">
+    <value>ڕێکخستنی هێڵە پانییە بەرزەکان</value>
+  </data>
+  <data name="UI.Settings.HighLatitudeDescription" xml:space="preserve">
+    <value>چۆنیەتی دیاریکردنی کاتی بەیانی و عیشا لە سەرووی هێڵی پانی نزیکەی 48°، کە لە هاویندا شەفەق ڕەنگە هەموو شەو بمێنێت</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.Default" xml:space="preserve">
+    <value>بنەڕەتی خزمەتگوزارییەکە</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.MiddleOfTheNight" xml:space="preserve">
+    <value>نیوەی شەو</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.OneSeventh" xml:space="preserve">
+    <value>حەوتیەکی شەو</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.AngleBased" xml:space="preserve">
+    <value>بەپێی گۆشە</value>
+  </data>
   <data name="UI.Settings.Tabs.Service" xml:space="preserve">
     <value>خزمەتگوزاری </value>
   </data>
@@ -778,5 +796,23 @@
   </data>
   <data name="UI.Settings.ShowTrayIconDescription" xml:space="preserve">
     <value>کاتێک ویجێتەکە شاراوەیە، ئایکۆنەکە دەردەکەوێت بۆ ئەوەی بتوانیت ویجێتەکە دووبارە پیشان بدەیتەوە یان لە بەرنامەکە بچیتە دەرەوە.</value>
+  </data>
+  <data name="Data.PrayerTimesService.Diyanet" xml:space="preserve">
+    <value>دیانەت (تورکیا)</value>
+  </data>
+  <data name="UI.Settings.DiyanetCountry" xml:space="preserve">
+    <value>وڵات</value>
+  </data>
+  <data name="UI.Settings.DiyanetCity" xml:space="preserve">
+    <value>شار</value>
+  </data>
+  <data name="UI.Settings.DiyanetDistrict" xml:space="preserve">
+    <value>ناوچە</value>
+  </data>
+  <data name="UI.Settings.DiyanetLocationDescription" xml:space="preserve">
+    <value>شوێنەکەت لە لیستی شوێنەکانی دیانەت هەڵبژێرە</value>
+  </data>
+  <data name="Dialog.MissingDiyanetDistrict" xml:space="preserve">
+    <value>ناوچە هەڵنەبژێردراوە.</value>
   </data>
 </root>
