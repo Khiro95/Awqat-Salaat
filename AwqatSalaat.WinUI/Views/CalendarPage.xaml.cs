@@ -90,6 +90,7 @@ namespace AwqatSalaat.WinUI.Views
             if (isCSV)
             {
                 Log.Information($"Adapting Calendar page content to CSV service. (Monthly range: {isMonthly})");
+                ViewModel.ResetForCsv(isMonthly);
             }
 
             hijriRadioButton.IsEnabled = !isCSV;

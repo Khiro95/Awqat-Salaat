@@ -52,6 +52,21 @@ namespace AwqatSalaat.ViewModels
             hijriMonth = cal.GetMonth(currentDate);
         }
 
+        /// <summary>
+        /// The user can't change these for a CSV file, so they may still have the values that were chosen for another service.
+        /// </summary>
+        public void ResetForCsv(bool isMonthly)
+        {
+            UseGregorianCalendar = true;
+            UseHijriCalendar = false;
+            GregorianYear = TimeStamp.Date.Year;
+
+            if (isMonthly)
+            {
+                GregorianMonth = TimeStamp.Date.Month;
+            }
+        }
+
         private async void RefreshExecute(object obj)
         {
             try
@@ -99,6 +114,8 @@ namespace AwqatSalaat.ViewModels
             }
             catch (Exception ex)
             {
+                // The calendar shows "no data"; keep the reason in the log
+                Log.Error(ex, $"Refreshing calendar failed: {ex.Message}");
 #if DEBUG
                 throw;
 #endif
@@ -344,7 +361,7 @@ namespace AwqatSalaat.ViewModels
                 PrayerTimes.Clear();
                 FirstDate = null;
                 LastDate = null;
-                location = null;
+                Location = null;
             }
 
             if (data?.Count > 0)

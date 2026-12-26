@@ -32,6 +32,7 @@ namespace AwqatSalaat.ViewModels
         private bool isRefreshing;
         private bool isNotificationActive;
         private DateTime displayedDate = TimeStamp.Date;
+        private DateTime finishedDate; // the last day whose times are over
         private string error, city, country;
         private Dictionary<DateTime, PrayerTimes> latestData;
         private IServiceClient serviceClient;
@@ -146,6 +147,9 @@ namespace AwqatSalaat.ViewModels
                 UpdateServiceClient();
 
                 latestData = null;
+                // Whether yesterday or today is over depends on the times of the new service or place
+                DisplayedDate = TimeStamp.Date;
+                finishedDate = DateTime.MinValue;
                 Log.Debug("Clearing cache");
                 Properties.PersistentCache.Default.ApiData = null;
                 Properties.PersistentCache.Default.Save();
@@ -180,19 +184,22 @@ namespace AwqatSalaat.ViewModels
             PrayerTimeViewModel prayerTime = (PrayerTimeViewModel)sender;
             Log.Information($"Time entered and elapsed time done: {prayerTime.Key}");
 
-            // time jumps happen when PC enter sleep/hibernate mode then wakeup after hours
-            bool timeJumped = displayedDate != TimeStamp.Date;
+            // time jumps happen when PC enter sleep/hibernate mode then wakeup after hours.
+            // At high latitudes Isha can be after midnight, so another date doesn't mean a jump as long as this Isha is still coming
+            bool timeJumped = displayedDate != TimeStamp.Date && Items.Single(i => i.Key == nameof(PrayerTimes.Isha)).IsEntered;
             var nextDate = timeJumped ? TimeStamp.Date : TimeStamp.NextDate;
             Log.Information($"Time jumped? {timeJumped}");
 
             if (prayerTime.Key == nameof(PrayerTimes.Isha) || timeJumped)
             {
+                finishedDate = displayedDate;
                 DisplayedDate = nextDate;
 
                 // After a long sleep, today's Isha may have passed too (e.g. waking up the next evening),
                 // otherwise all the times are shown as entered and nothing is displayed until a refresh (#55)
                 if (timeJumped && latestData != null)
                 {
+                    SwitchToPreviousDay(latestData);
                     SwitchToNextDay(latestData);
                 }
 
@@ -329,9 +336,34 @@ namespace AwqatSalaat.ViewModels
             latestData = response.Times;
             Log.Information("Data loaded");
 
+            SwitchToPreviousDay(latestData);
             UpdateDisplayedLocation(response?.Location);
 
             return Update();
+        }
+
+        // At high latitudes in summer, yesterday's Isha can be after midnight, so yesterday may not be over yet
+        private bool SwitchToPreviousDay(Dictionary<DateTime, PrayerTimes> data)
+        {
+            var yesterday = TimeStamp.Date.AddDays(-1);
+
+            if (DisplayedDate == TimeStamp.Date && finishedDate != yesterday
+                && data.TryGetValue(yesterday, out var times) && TimeStamp.Now <= GetEndOfIsha(times))
+            {
+                Log.Information("Switching to previous day");
+                DisplayedDate = yesterday;
+
+                return true;
+            }
+
+            return false;
+        }
+
+        private DateTime GetEndOfIsha(PrayerTimes times)
+        {
+            var ishaConfig = WidgetSettings.Settings.GetPrayerConfig(nameof(PrayerTimes.Isha));
+
+            return times.Max(t => t.Value).AddMinutes(ishaConfig.Adjustment + ishaConfig.EffectiveElapsedTime());
         }
 
         private bool SwitchToNextDay(Dictionary<DateTime, PrayerTimes> data)
@@ -342,10 +374,8 @@ namespace AwqatSalaat.ViewModels
 
                 if (data.ContainsKey(displayedDate))
                 {
-                    var ishaConfig = WidgetSettings.Settings.GetPrayerConfig(nameof(PrayerTimes.Isha));
-                    var ishaTime = data[displayedDate].Max(t => t.Value).AddMinutes(ishaConfig.Adjustment + ishaConfig.EffectiveElapsedTime());
                     // If Isha has already entered, then we look for the next day
-                    shouldSwitch = TimeStamp.Now > ishaTime;
+                    shouldSwitch = TimeStamp.Now > GetEndOfIsha(data[displayedDate]);
                 }
                 else
                 {
@@ -389,6 +419,20 @@ namespace AwqatSalaat.ViewModels
                         Log.Information("Fetching data for next month");
                         request = BuildRequest(TimeStamp.NextDate, true);
                         apiResponse = await serviceClient.GetDataAsync(request);
+                    }
+                }
+                // On the first day of a month, the times of yesterday are in the previous month.
+                // They are needed only if its Isha, which was at about the same time as today's, may still be coming
+                else if (DisplayedDate == TimeStamp.Date && DisplayedDate.Day == 1 && serviceClient.SupportMonthlyData
+                    && apiResponse.Times.TryGetValue(DisplayedDate, out var today)
+                    && TimeStamp.Now < GetEndOfIsha(today).AddDays(-1).AddMinutes(30))
+                {
+                    Log.Information("Fetching data for previous month");
+                    var previousMonth = await serviceClient.GetDataAsync(BuildRequest(DisplayedDate.AddDays(-1), true));
+
+                    if (SwitchToPreviousDay(previousMonth.Times))
+                    {
+                        apiResponse = previousMonth;
                     }
                 }
 
