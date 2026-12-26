@@ -873,4 +873,10 @@
   <data name="Dialog.MissingDiyanetDistrict" xml:space="preserve">
     <value>لم يتم اختيار المنطقة.</value>
   </data>
+  <data name="UI.Settings.AudioVolume" xml:space="preserve">
+    <value>حجم الصوت</value>
+  </data>
+  <data name="UI.Settings.AudioVolumeDescription" xml:space="preserve">
+    <value>تعديل مستوى الصوت للوسائط الصوتية المشغلة</value>
+  </data>
 </root>

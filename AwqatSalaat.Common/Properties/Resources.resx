@@ -857,9 +857,15 @@ Make sure that Windows App Runtime Singleton v1.5 is installed.</value>
     <value>District</value>
   </data>
   <data name="UI.Settings.DiyanetLocationDescription" xml:space="preserve">
-    <value>Choose your place from Diyanet&apos;s list of locations</value>
+    <value>Choose your place from Diyanet's list of locations</value>
   </data>
   <data name="Dialog.MissingDiyanetDistrict" xml:space="preserve">
     <value>Missing district.</value>
+  </data>
+  <data name="UI.Settings.AudioVolume" xml:space="preserve">
+    <value>Audio volume</value>
+  </data>
+  <data name="UI.Settings.AudioVolumeDescription" xml:space="preserve">
+    <value>Adjust the volume of the played audio medias</value>
   </data>
 </root>

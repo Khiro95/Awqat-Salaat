@@ -260,6 +260,12 @@
                                 </Grid>
                             </StackPanel>
                         </controls:SettingsItem>
+                        <controls:SettingsItem Header="{mk:I18n UI.Settings.AudioVolume}" Description="{mk:I18n UI.Settings.AudioVolumeDescription}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <Slider Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.2" Value="{Binding AudioVolume}" Width="200" VerticalAlignment="Center" d:Value="0.5"/>
+                                <TextBlock Text="{Binding AudioVolume, StringFormat=p0}" Margin="4,0,0,0" MinWidth="50" TextAlignment="Center"/>
+                            </StackPanel>
+                        </controls:SettingsItem>
                         <controls:SettingsItem Header="{mk:I18n UI.Settings.EnableLogs}" Description="{mk:I18n UI.Settings.EnableLogsDescription}">
                             <CheckBox IsChecked="{Binding EnableLogs}"/>
                         </controls:SettingsItem>

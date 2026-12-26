@@ -19,7 +19,7 @@ namespace AwqatSalaat.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resources {
@@ -331,6 +331,42 @@ namespace AwqatSalaat.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Angle based.
+        /// </summary>
+        public static string Data_HighLatitudeMethod_AngleBased {
+            get {
+                return ResourceManager.GetString("Data.HighLatitudeMethod.AngleBased", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Service default.
+        /// </summary>
+        public static string Data_HighLatitudeMethod_Default {
+            get {
+                return ResourceManager.GetString("Data.HighLatitudeMethod.Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Middle of the night.
+        /// </summary>
+        public static string Data_HighLatitudeMethod_MiddleOfTheNight {
+            get {
+                return ResourceManager.GetString("Data.HighLatitudeMethod.MiddleOfTheNight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One seventh of the night.
+        /// </summary>
+        public static string Data_HighLatitudeMethod_OneSeventh {
+            get {
+                return ResourceManager.GetString("Data.HighLatitudeMethod.OneSeventh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hanafi.
         /// </summary>
         public static string Data_JuristicSchool_Hanafi {
@@ -367,29 +403,20 @@ namespace AwqatSalaat.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Diyanet (Turkey).
+        /// </summary>
+        public static string Data_PrayerTimesService_Diyanet {
+            get {
+                return ResourceManager.GetString("Data.PrayerTimesService.Diyanet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Local (offline).
         /// </summary>
         public static string Data_PrayerTimesService_Local {
             get {
                 return ResourceManager.GetString("Data.PrayerTimesService.Local", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Waktu Solat (JAKIM, Malaysia).
-        /// </summary>
-        public static string Data_PrayerTimesService_WaktuSolat {
-            get {
-                return ResourceManager.GetString("Data.PrayerTimesService.WaktuSolat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Official JAKIM times for Malaysia only. Requires coordinates, make sure to set them in Location settings.
-        /// </summary>
-        public static string UI_Settings_WaktuSolatServiceNote {
-            get {
-                return ResourceManager.GetString("UI.Settings.WaktuSolatServiceNote", resourceCulture);
             }
         }
         
@@ -408,6 +435,15 @@ namespace AwqatSalaat.Properties {
         public static string Data_PrayerTimesService_SalahHour {
             get {
                 return ResourceManager.GetString("Data.PrayerTimesService.SalahHour", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waktu Solat (JAKIM, Malaysia).
+        /// </summary>
+        public static string Data_PrayerTimesService_WaktuSolat {
+            get {
+                return ResourceManager.GetString("Data.PrayerTimesService.WaktuSolat", resourceCulture);
             }
         }
         
@@ -571,6 +607,15 @@ namespace AwqatSalaat.Properties {
         public static string Dialog_MissingCsvTimeColumn {
             get {
                 return ResourceManager.GetString("Dialog.MissingCsvTimeColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing district..
+        /// </summary>
+        public static string Dialog_MissingDiyanetDistrict {
+            get {
+                return ResourceManager.GetString("Dialog.MissingDiyanetDistrict", resourceCulture);
             }
         }
         
@@ -800,6 +845,15 @@ namespace AwqatSalaat.Properties {
         public static string UI_Calendar_Title {
             get {
                 return ResourceManager.GetString("UI.Calendar.Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All Displays.
+        /// </summary>
+        public static string UI_ContextMenu_AllDisplays {
+            get {
+                return ResourceManager.GetString("UI.ContextMenu.AllDisplays", resourceCulture);
             }
         }
         
@@ -1044,6 +1098,24 @@ namespace AwqatSalaat.Properties {
         public static string UI_Settings_AdhanSoundDescription {
             get {
                 return ResourceManager.GetString("UI.Settings.AdhanSoundDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio volume.
+        /// </summary>
+        public static string UI_Settings_AudioVolume {
+            get {
+                return ResourceManager.GetString("UI.Settings.AudioVolume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adjust the volume of the played audio medias.
+        /// </summary>
+        public static string UI_Settings_AudioVolumeDescription {
+            get {
+                return ResourceManager.GetString("UI.Settings.AudioVolumeDescription", resourceCulture);
             }
         }
         
@@ -1327,6 +1399,42 @@ namespace AwqatSalaat.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to City.
+        /// </summary>
+        public static string UI_Settings_DiyanetCity {
+            get {
+                return ResourceManager.GetString("UI.Settings.DiyanetCity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Country.
+        /// </summary>
+        public static string UI_Settings_DiyanetCountry {
+            get {
+                return ResourceManager.GetString("UI.Settings.DiyanetCountry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to District.
+        /// </summary>
+        public static string UI_Settings_DiyanetDistrict {
+            get {
+                return ResourceManager.GetString("UI.Settings.DiyanetDistrict", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose your place from Diyanet&apos;s list of locations.
+        /// </summary>
+        public static string UI_Settings_DiyanetLocationDescription {
+            get {
+                return ResourceManager.GetString("UI.Settings.DiyanetLocationDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Elapsed time period.
         /// </summary>
         public static string UI_Settings_ElapsedPeriod {
@@ -1408,6 +1516,24 @@ namespace AwqatSalaat.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to High latitude adjustment.
+        /// </summary>
+        public static string UI_Settings_HighLatitude {
+            get {
+                return ResourceManager.GetString("UI.Settings.HighLatitude", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How Fajr and Isha are estimated above about 48° latitude, where twilight can last all night in summer.
+        /// </summary>
+        public static string UI_Settings_HighLatitudeDescription {
+            get {
+                return ResourceManager.GetString("UI.Settings.HighLatitudeDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Adjust by (day).
         /// </summary>
         public static string UI_Settings_HijriCalendarAdjustment {
@@ -1431,114 +1557,6 @@ namespace AwqatSalaat.Properties {
         public static string UI_Settings_JuristicSchoolDescription {
             get {
                 return ResourceManager.GetString("UI.Settings.JuristicSchoolDescription", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Diyanet (Turkey).
-        /// </summary>
-        public static string Data_PrayerTimesService_Diyanet {
-            get {
-                return ResourceManager.GetString("Data.PrayerTimesService.Diyanet", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to High latitude adjustment.
-        /// </summary>
-        public static string UI_Settings_HighLatitude {
-            get {
-                return ResourceManager.GetString("UI.Settings.HighLatitude", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Country.
-        /// </summary>
-        public static string UI_Settings_DiyanetCountry {
-            get {
-                return ResourceManager.GetString("UI.Settings.DiyanetCountry", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to How Fajr and Isha are estimated above about 48° latitude, where twilight can last all night in summer.
-        /// </summary>
-        public static string UI_Settings_HighLatitudeDescription {
-            get {
-                return ResourceManager.GetString("UI.Settings.HighLatitudeDescription", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to City.
-        /// </summary>
-        public static string UI_Settings_DiyanetCity {
-            get {
-                return ResourceManager.GetString("UI.Settings.DiyanetCity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Service default.
-        /// </summary>
-        public static string Data_HighLatitudeMethod_Default {
-            get {
-                return ResourceManager.GetString("Data.HighLatitudeMethod.Default", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to District.
-        /// </summary>
-        public static string UI_Settings_DiyanetDistrict {
-            get {
-                return ResourceManager.GetString("UI.Settings.DiyanetDistrict", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Middle of the night.
-        /// </summary>
-        public static string Data_HighLatitudeMethod_MiddleOfTheNight {
-            get {
-                return ResourceManager.GetString("Data.HighLatitudeMethod.MiddleOfTheNight", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Choose your place from Diyanet&apos;s list of locations.
-        /// </summary>
-        public static string UI_Settings_DiyanetLocationDescription {
-            get {
-                return ResourceManager.GetString("UI.Settings.DiyanetLocationDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to One seventh of the night.
-        /// </summary>
-        public static string Data_HighLatitudeMethod_OneSeventh {
-            get {
-                return ResourceManager.GetString("Data.HighLatitudeMethod.OneSeventh", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Missing district..
-        /// </summary>
-        public static string Dialog_MissingDiyanetDistrict {
-            get {
-                return ResourceManager.GetString("Dialog.MissingDiyanetDistrict", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Angle based.
-        /// </summary>
-        public static string Data_HighLatitudeMethod_AngleBased {
-            get {
-                return ResourceManager.GetString("Data.HighLatitudeMethod.AngleBased", resourceCulture);
             }
         }
         
@@ -1973,24 +1991,6 @@ namespace AwqatSalaat.Properties {
                 return ResourceManager.GetString("UI.Settings.ShowCountdown", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Show system tray icon.
-        /// </summary>
-        public static string UI_Settings_ShowTrayIcon {
-            get {
-                return ResourceManager.GetString("UI.Settings.ShowTrayIcon", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The icon stays visible while the widget is hidden so you can show it again or quit..
-        /// </summary>
-        public static string UI_Settings_ShowTrayIconDescription {
-            get {
-                return ResourceManager.GetString("UI.Settings.ShowTrayIconDescription", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to Select whether to show the countdown near the time of the next salaat on the taskbar.
@@ -2061,6 +2061,24 @@ namespace AwqatSalaat.Properties {
         public static string UI_Settings_ShowSecondsDescription {
             get {
                 return ResourceManager.GetString("UI.Settings.ShowSecondsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show system tray icon.
+        /// </summary>
+        public static string UI_Settings_ShowTrayIcon {
+            get {
+                return ResourceManager.GetString("UI.Settings.ShowTrayIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The icon stays visible while the widget is hidden so you can show it again or quit..
+        /// </summary>
+        public static string UI_Settings_ShowTrayIconDescription {
+            get {
+                return ResourceManager.GetString("UI.Settings.ShowTrayIconDescription", resourceCulture);
             }
         }
         
@@ -2223,6 +2241,15 @@ namespace AwqatSalaat.Properties {
         public static string UI_Settings_UseStandardAdhan {
             get {
                 return ResourceManager.GetString("UI.Settings.UseStandardAdhan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Official JAKIM times for Malaysia only. Requires coordinates, make sure to set them in Location settings.
+        /// </summary>
+        public static string UI_Settings_WaktuSolatServiceNote {
+            get {
+                return ResourceManager.GetString("UI.Settings.WaktuSolatServiceNote", resourceCulture);
             }
         }
         

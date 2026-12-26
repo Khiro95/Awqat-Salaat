@@ -1,4 +1,5 @@
 ﻿using AwqatSalaat.Helpers;
+using AwqatSalaat.Properties;
 using Serilog;
 using System;
 using System.IO;
@@ -16,6 +17,11 @@ namespace AwqatSalaat.Media
         public static event Action Started;
         public static event Action Stopped;
 
+        static AudioPlayer()
+        {
+            Settings.Realtime.PropertyChanged += Settings_PropertyChanged;
+        }
+
         public static bool Play(AudioPlayerSession session)
         {
             Stop();
@@ -31,7 +37,7 @@ namespace AwqatSalaat.Media
                 s_mediaPlayer.MediaFailed += MediaPlayer_MediaFailed;
                 s_mediaPlayer.Open(new Uri(absolutePath));
                 s_mediaPlayer.Position = TimeSpan.Zero;
-                s_mediaPlayer.Volume = 1;
+                s_mediaPlayer.Volume = Settings.Realtime.AudioVolume;
                 s_mediaPlayer.Play();
                 s_currentSession = session;
                 s_currentSession.Ended += Session_Ended;
@@ -78,6 +84,25 @@ namespace AwqatSalaat.Media
                 s_mediaPlayer.Close();
 
                 Stopped?.Invoke();
+            }
+        }
+
+        private static void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(Settings.AudioVolume))
+            {
+                try
+                {
+                    if (s_currentSession != null)
+                    {
+                        s_mediaPlayer.Volume = Settings.Realtime.AudioVolume;
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning(ex, "Failed to change audio volume");
+                }
             }
         }
     }

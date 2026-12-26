@@ -288,6 +288,12 @@
                                     </ContentControl>
                                 </StackPanel>
                             </ctrl:SettingsItem>
+                            <ctrl:SettingsItem Header="{mk:I18n Key=UI.Settings.AudioVolume}" Description="{mk:I18n Key=UI.Settings.AudioVolumeDescription}">
+                                <Slider Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.2" SnapsTo="StepValues" StepFrequency="0.05"
+                                        Value="{x:Bind ViewModel.Realtime.AudioVolume}"
+                                        ThumbToolTipValueConverter="{StaticResource PercentageConverter}"
+                                        Width="200" HorizontalAlignment="Left"/>
+                            </ctrl:SettingsItem>
                             <ctrl:SettingsItem Header="{mk:I18n Key=UI.Settings.EnableLogs}" Description="{mk:I18n Key=UI.Settings.EnableLogsDescription}">
                                 <ToggleSwitch IsOn="{x:Bind ViewModel.Realtime.EnableLogs}" OnContent="{mk:I18n Key=UI.Controls.Toggle.On}" OffContent="{mk:I18n Key=UI.Controls.Toggle.Off}"/>
                             </ctrl:SettingsItem>
