@@ -68,6 +68,11 @@ namespace AwqatSalaat.WinUI.Views
 
 #if !PACKAGED && !DEBUG
             lockScreenSetting.Visibility = Visibility.Collapsed;
+#else
+            if (SystemInfos.IsWindows11_25H2_OrLater)
+            {
+                lockScreenSetting.Visibility = Visibility.Collapsed;
+            }
 #endif
         }
 

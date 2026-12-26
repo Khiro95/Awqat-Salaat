@@ -28,6 +28,7 @@ namespace AwqatSalaat.Helpers
         public static bool IsWindows10_Redstone4_OrLater => osBuildNumber >= Windows10_RS4_BuildNumber;
         public static bool IsWindows10_19H1_OrLater => osBuildNumber >= Windows10_19H1_BuildNumber;
         public static bool IsWindows11_OrLater => osBuildNumber >= Windows11_Min_BuildNumber;
+        public static bool IsWindows11_25H2_OrLater => osBuildNumber >= 26200;
 
         static SystemInfos()
         {
