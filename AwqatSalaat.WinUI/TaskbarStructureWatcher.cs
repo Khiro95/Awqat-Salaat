@@ -175,7 +175,7 @@ namespace AwqatSalaat.WinUI
             bool isWidgetsButtonEnabled = SystemInfos.IsTaskBarWidgetsEnabled();
             bool isTaskbarCentered = SystemInfos.IsTaskBarCentered();
             bool isTaskbarHidden = IsTaskbarHidden();
-            // The gap between Shell_TrayWnd and ReBarWindow32 change when Table Mode is enabled/disabled.
+            // The gap between Shell_TrayWnd and ReBarWindow32 change when Tablet Mode is enabled/disabled.
             int gap = GetReBarGap();
 
             TaskbarChangeReason reason = TaskbarChangeReason.Other;

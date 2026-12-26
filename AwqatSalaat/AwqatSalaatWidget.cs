@@ -3,7 +3,6 @@ using AwqatSalaat.UI.Views;
 using CSDeskBand;
 using Serilog;
 using System;
-using System.Net;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
@@ -27,8 +26,8 @@ namespace AwqatSalaat
             var ctx = new DispatcherSynchronizationContext();
             SynchronizationContext.SetSynchronizationContext(ctx);
 
-            ServicePointManager.Expect100Continue = true;
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12 | SecurityProtocolType.Ssl3;
+            // Ensure inheriting the default security protocols from the operating system
+            AppContext.SetSwitch("Switch.System.Net.DontEnableSystemDefaultTlsVersions", false);
 
             InitLogger();
             Log.Information($"Current locale: {LocaleManager.Default.Current}");
