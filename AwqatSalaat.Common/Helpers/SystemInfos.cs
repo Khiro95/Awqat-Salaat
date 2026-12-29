@@ -122,6 +122,43 @@ namespace AwqatSalaat.Helpers
             return false;
         }
 
+        public static TaskbarLocation TaskbarPosition()
+        {
+            if (IsWindows11_OrLater)
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"))
+                {
+                    if (key != null)
+                    {
+                        var value = key.GetValue("TaskbarLocation", 3);
+
+                        if (Enum.IsDefined(typeof(TaskbarLocation), value))
+                        {
+                            return (TaskbarLocation)(int)value;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StuckRects3"))
+                {
+                    if (key?.GetValue("Settings") is byte[] settings && settings.Length > 12)
+                    {
+                        byte positionByte = settings[12];
+
+                        if (Enum.IsDefined(typeof(TaskbarLocation), (int)positionByte))
+                        {
+                            return (TaskbarLocation)positionByte;
+                        }
+                    }
+                }
+            }
+
+            // Taskbar is at the bottom by default
+            return TaskbarLocation.Bottom;
+        }
+
         public static bool IsTaskBarWidgetsEnabled()
         {
             if (IsWindows11_OrLater)
@@ -199,5 +236,13 @@ namespace AwqatSalaat.Helpers
 
             return (r, g, b, a);
         }
+    }
+
+    public enum TaskbarLocation
+    {
+        Left,
+        Top,
+        Right,
+        Bottom
     }
 }

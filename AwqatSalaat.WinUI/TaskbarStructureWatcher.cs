@@ -79,6 +79,7 @@ namespace AwqatSalaat.WinUI
         private bool widgetsButtonEnabled;
         private bool taskbarCentered;
         private bool taskbarHidden;
+        private TaskbarLocation taskbarLocation;
         private CancellationTokenSource updateCancellation;
         private UpdateContext updateContext;
 
@@ -99,10 +100,11 @@ namespace AwqatSalaat.WinUI
 
             widgetsButtonEnabled = SystemInfos.IsTaskBarWidgetsEnabled();
             taskbarCentered = SystemInfos.IsTaskBarCentered();
+            taskbarLocation = SystemInfos.TaskbarPosition();
             taskbarHidden = IsTaskbarHidden();
             rebarGap = GetReBarGap();
 
-            Log.Information($"Creating taskbar watcher. Taskbar hidden={taskbarHidden}, Taskbar centered={taskbarCentered}, Gap={rebarGap}, Widgets enabled={widgetsButtonEnabled}");
+            Log.Information($"Creating taskbar watcher. Taskbar hidden={taskbarHidden}, Taskbar centered={taskbarCentered}, Taskbar location={taskbarLocation}, Gap={rebarGap}, Widgets enabled={widgetsButtonEnabled}");
 
             //RegisterEventHandlers();
             Task.Run(RegisterEventHandlers);
@@ -175,6 +177,7 @@ namespace AwqatSalaat.WinUI
             bool isWidgetsButtonEnabled = SystemInfos.IsTaskBarWidgetsEnabled();
             bool isTaskbarCentered = SystemInfos.IsTaskBarCentered();
             bool isTaskbarHidden = IsTaskbarHidden();
+            TaskbarLocation currentTaskbarLocation = SystemInfos.TaskbarPosition();
             // The gap between Shell_TrayWnd and ReBarWindow32 change when Tablet Mode is enabled/disabled.
             int gap = GetReBarGap();
 
@@ -184,6 +187,11 @@ namespace AwqatSalaat.WinUI
             {
                 reason = TaskbarChangeReason.WidgetsButton;
                 widgetsButtonEnabled = isWidgetsButtonEnabled;
+            }
+            else if (currentTaskbarLocation != taskbarLocation)
+            {
+                reason = TaskbarChangeReason.Location;
+                taskbarLocation = currentTaskbarLocation;
             }
             else if (isTaskbarCentered != taskbarCentered)
             {
@@ -220,7 +228,8 @@ namespace AwqatSalaat.WinUI
                         Reason = changeReason,
                         IsTaskbarHidden = taskbarHidden,
                         IsTaskbarCentered = taskbarCentered,
-                        IsTaskbarWidgetsEnabled = widgetsButtonEnabled
+                        IsTaskbarWidgetsEnabled = widgetsButtonEnabled,
+                        TaskbarLocation = taskbarLocation
                     };
                     updateContext = new UpdateContext(args);
                     Log.Debug("Raising TaskbarChangedNotificationStarted with: {@args}", args);
@@ -300,7 +309,7 @@ namespace AwqatSalaat.WinUI
 
         private void TaskbarSettingsWatcher_TaskbarSettingChanged(object sender, TaskbarSettingChangedEventArgs e)
         {
-            // We are only interested in registry notifications for widgets button change when taskbar is left-aligned
+            // We are only interested in registry notifications for widgets button change when taskbar is left/top-aligned
             if (e.Setting == TaskbarSetting.WidgetsButton)
             {
                 bool isTaskbarCentered = SystemInfos.IsTaskBarCentered();
@@ -328,12 +337,14 @@ namespace AwqatSalaat.WinUI
         public bool IsTaskbarHidden { get; init; }
         public bool IsTaskbarCentered { get; init; }
         public bool IsTaskbarWidgetsEnabled { get; init; }
+        public TaskbarLocation TaskbarLocation { get; init; }
     }
 
     public enum TaskbarChangeReason
     {
         None, // Used for manual re-position
         Alignment,
+        Location,
         Visibility,
         WidgetsButton,
         TabletMode,

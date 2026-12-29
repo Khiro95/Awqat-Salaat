@@ -185,7 +185,7 @@ namespace AwqatSalaat.ViewModels
 
             foreach (SettingsProperty prop in Settings.Properties)
             {
-                if (prop.Name == nameof(Settings.CustomPosition) || prop.Name == nameof(Settings.Display))
+                if (prop.Name == nameof(Settings.CustomPosition) || prop.Name == nameof(Settings.CustomPositionY) || prop.Name == nameof(Settings.Display))
                 {
                     // we are not interested in custom position or display here and we should not affect them
                     continue;

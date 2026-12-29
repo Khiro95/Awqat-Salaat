@@ -38,6 +38,24 @@ namespace AwqatSalaat.WinUI.Views
             set => SetValue(ElementsAlignmentProperty, value);
         }
 
+        public static DependencyProperty OrientationProperty = DependencyProperty.Register(
+            nameof(Orientation),
+            typeof(Orientation),
+            typeof(WidgetSummary),
+            new PropertyMetadata(Orientation.Horizontal, propertyChangedCallback: OnOrientationChanged));
+
+        private static void OnOrientationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var widget = (WidgetSummary)d;
+            widget.InvalidateOrientation();
+        }
+
+        public Orientation Orientation
+        {
+            get => (Orientation)GetValue(OrientationProperty);
+            set => SetValue(OrientationProperty, value);
+        }
+
         private bool shouldBeCompactHorizontally;
         private DisplayMode currentDisplayMode = DisplayMode.Default;
         private AudioPlayerSession currentAudioSession;
@@ -69,6 +87,7 @@ namespace AwqatSalaat.WinUI.Views
         {
             this.isMain = isMain;
             this.DataContext = ViewModel;
+            this.Orientation = SystemInfos.IsTaskBarHorizontal() ? Orientation.Horizontal : Orientation.Vertical;
             this.InitializeComponent();
 
             foreach (var item in displayFlyoutSubItem.Items.OfType<RadioMenuFlyoutItem>())
@@ -85,6 +104,7 @@ namespace AwqatSalaat.WinUI.Views
 
             UpdateDirection();
             UpdateNotificationSound();
+            InvalidateOrientation();
         }
 
         // The view model outlives this control, so the subscriptions must be released explicitly when the widget is destroyed
@@ -380,14 +400,35 @@ namespace AwqatSalaat.WinUI.Views
             }
         }
 
+        private void InvalidateOrientation()
+        {
+            if (Orientation == Orientation.Horizontal)
+            {
+                Margin = new Thickness(4, 0, 4, 0);
+                MaxHeight = 40;
+                ClearValue(MaxWidthProperty);
+            }
+            else
+            {
+                Margin = new Thickness(0, 4, 0, 4);
+                MaxWidth = 40;
+                ClearValue(MaxHeightProperty);
+            }
+
+            UpdateDisplayMode();
+        }
+
         protected override Size ArrangeOverride(Size finalSize)
         {
-            var needCompactH = finalSize.Height < grid.MaxHeight;
-
-            if (shouldBeCompactHorizontally != needCompactH)
+            if (Orientation == Orientation.Horizontal)
             {
-                shouldBeCompactHorizontally = needCompactH;
-                DispatcherQueue.TryEnqueue(UpdateDisplayMode);
+                var needCompactH = finalSize.Height < grid.MaxHeight;
+
+                if (shouldBeCompactHorizontally != needCompactH)
+                {
+                    shouldBeCompactHorizontally = needCompactH;
+                    DispatcherQueue.TryEnqueue(UpdateDisplayMode);
+                }
             }
 
             return base.ArrangeOverride(finalSize);
@@ -400,7 +441,7 @@ namespace AwqatSalaat.WinUI.Views
                 return;
             }
 
-            DisplayMode displayMode = DisplayMode.Default;
+            DisplayMode displayMode = Orientation == Orientation.Horizontal ? DisplayMode.Default : DisplayMode.DefaultVertical;
 
             if (shouldBeCompactHorizontally)
             {
@@ -611,6 +652,7 @@ namespace AwqatSalaat.WinUI.Views
     public enum DisplayMode
     {
         Default,
+        DefaultVertical,
         Compact,
         CompactNoCountdown,
         CompactHorizontal,

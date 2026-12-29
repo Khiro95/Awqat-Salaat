@@ -1258,5 +1258,17 @@ namespace AwqatSalaat.Properties {
                 this["AudioVolume"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("-1")]
+        public int CustomPositionY {
+            get {
+                return ((int)(this["CustomPositionY"]));
+            }
+            set {
+                this["CustomPositionY"] = value;
+            }
+        }
     }
 }
