@@ -79,6 +79,7 @@ namespace AwqatSalaat.WinUI
         private bool widgetsButtonEnabled;
         private bool taskbarCentered;
         private bool taskbarHidden;
+        private bool taskbarSmall;
         private TaskbarLocation taskbarLocation;
         private CancellationTokenSource updateCancellation;
         private UpdateContext updateContext;
@@ -102,9 +103,10 @@ namespace AwqatSalaat.WinUI
             taskbarCentered = SystemInfos.IsTaskBarCentered();
             taskbarLocation = SystemInfos.TaskbarPosition();
             taskbarHidden = IsTaskbarHidden();
+            taskbarSmall = SystemInfos.IsTaskbarSmall();
             rebarGap = GetReBarGap();
 
-            Log.Information($"Creating taskbar watcher. Taskbar hidden={taskbarHidden}, Taskbar centered={taskbarCentered}, Taskbar location={taskbarLocation}, Gap={rebarGap}, Widgets enabled={widgetsButtonEnabled}");
+            Log.Information($"Creating taskbar watcher. Taskbar hidden={taskbarHidden}, Taskbar centered={taskbarCentered}, Taskbar location={taskbarLocation}, Taskbar small={taskbarSmall}, Gap={rebarGap}, Widgets enabled={widgetsButtonEnabled}");
 
             //RegisterEventHandlers();
             Task.Run(RegisterEventHandlers);
@@ -177,6 +179,7 @@ namespace AwqatSalaat.WinUI
             bool isWidgetsButtonEnabled = SystemInfos.IsTaskBarWidgetsEnabled();
             bool isTaskbarCentered = SystemInfos.IsTaskBarCentered();
             bool isTaskbarHidden = IsTaskbarHidden();
+            bool isTaskbarSmall = SystemInfos.IsTaskbarSmall();
             TaskbarLocation currentTaskbarLocation = SystemInfos.TaskbarPosition();
             // The gap between Shell_TrayWnd and ReBarWindow32 change when Tablet Mode is enabled/disabled.
             int gap = GetReBarGap();
@@ -192,6 +195,11 @@ namespace AwqatSalaat.WinUI
             {
                 reason = TaskbarChangeReason.Location;
                 taskbarLocation = currentTaskbarLocation;
+            }
+            else if (isTaskbarSmall != taskbarSmall)
+            {
+                reason = TaskbarChangeReason.Size;
+                taskbarSmall = isTaskbarSmall;
             }
             else if (isTaskbarCentered != taskbarCentered)
             {
@@ -344,6 +352,7 @@ namespace AwqatSalaat.WinUI
     public enum TaskbarChangeReason
     {
         None, // Used for manual re-position
+        Size,
         Alignment,
         Location,
         Visibility,

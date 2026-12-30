@@ -177,6 +177,10 @@ namespace AwqatSalaat.WinUI
                     Microsoft.UI.Xaml.Controls.Orientation.Horizontal :
                     Microsoft.UI.Xaml.Controls.Orientation.Vertical);
             }
+            else if (e.Reason == TaskbarChangeReason.Size)
+            {
+                ResizeHost();
+            }
 
             if (isTaskbarHorizontal)
             {

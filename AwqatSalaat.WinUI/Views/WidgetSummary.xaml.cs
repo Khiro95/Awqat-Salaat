@@ -404,7 +404,7 @@ namespace AwqatSalaat.WinUI.Views
         {
             if (Orientation == Orientation.Horizontal)
             {
-                Margin = new Thickness(4, 0, 4, 0);
+                Margin = SystemInfos.IsWindows11_OrLater ? new Thickness(4, 4, 4, 4) : new Thickness(4, 0, 4, 0);
                 MaxHeight = 40;
                 ClearValue(MaxWidthProperty);
             }
@@ -413,6 +413,7 @@ namespace AwqatSalaat.WinUI.Views
                 Margin = new Thickness(0, 4, 0, 4);
                 MaxWidth = 40;
                 ClearValue(MaxHeightProperty);
+                shouldBeCompactHorizontally = false;
             }
 
             UpdateDisplayMode();

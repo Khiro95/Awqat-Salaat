@@ -122,6 +122,35 @@ namespace AwqatSalaat.Helpers
             return false;
         }
 
+        public static bool IsTaskbarSmall()
+        {
+            if (IsWindows11_OrLater)
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"))
+                {
+                    if (key != null)
+                    {
+                        int value = Convert.ToInt32(key.GetValue("TaskbarSize", 0));
+                        return value == 1;
+                    }
+                }
+            }
+            else
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"))
+                {
+                    if (key != null)
+                    {
+                        int value = Convert.ToInt32(key.GetValue("TaskbarSmallIcons", 0));
+                        return value == 1;
+                    }
+                }
+            }
+
+            // Taskbar is large by default
+            return false;
+        }
+
         public static TaskbarLocation TaskbarPosition()
         {
             if (IsWindows11_OrLater)
