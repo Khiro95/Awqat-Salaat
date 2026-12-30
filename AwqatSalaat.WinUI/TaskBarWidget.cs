@@ -51,10 +51,10 @@ namespace AwqatSalaat.WinUI
         private int WidgetHostHeight;
         private int currentOffsetX = int.MinValue;
         private int currentOffsetY = 0;
+        private bool isTaskbarHorizontal;
         private bool isDragging;
         private int draggingInnerOffsetX;
         private int lastCursorPositionX;
-        private bool isDraggingVertically;
         private int draggingInnerOffsetY;
         private int lastCursorPositionY;
         private bool initialized;
@@ -116,9 +116,11 @@ namespace AwqatSalaat.WinUI
             appWindow.IsShownInSwitchers = false;
             appWindow.Destroying += AppWindow_Destroying;
 
-            ResizeHost(SystemInfos.TaskbarPosition());
+            isTaskbarHorizontal = SystemInfos.IsTaskBarHorizontal();
 
-            if (!SystemInfos.IsTaskBarHorizontal())
+            ResizeHost();
+
+            if (!isTaskbarHorizontal)
             {
                 currentOffsetY = int.MinValue;
             }
@@ -141,18 +143,17 @@ namespace AwqatSalaat.WinUI
             Log.Information("Widget host initialization done");
         }
 
-        private void ResizeHost(TaskbarLocation taskbarLocation)
+        private void ResizeHost()
         {
-            bool isVerticalTaskbar = taskbarLocation == TaskbarLocation.Left || taskbarLocation == TaskbarLocation.Right;
             User32.GetWindowRect(hwndShell, out RECT taskbarRect);
 
-            if (isVerticalTaskbar)
+            if (isTaskbarHorizontal)
             {
-                appWindow.ResizeClient(new SizeInt32(taskbarRect.right - taskbarRect.left, WidgetHostHeight));
+                appWindow.ResizeClient(new SizeInt32(WidgetHostWidth, taskbarRect.bottom - taskbarRect.top));
             }
             else
             {
-                appWindow.ResizeClient(new SizeInt32(WidgetHostWidth, taskbarRect.bottom - taskbarRect.top));
+                appWindow.ResizeClient(new SizeInt32(taskbarRect.right - taskbarRect.left, WidgetHostHeight));
             }
 
             Log.Debug("Taskbar rect: {@rect}", taskbarRect);
@@ -168,15 +169,32 @@ namespace AwqatSalaat.WinUI
 
             if (e.Reason == TaskbarChangeReason.Location)
             {
-                ResizeHost(e.TaskbarLocation);
+                isTaskbarHorizontal = e.IsTaskbarHorizontal;
+                ResizeHost();
                 widgetSummary.DispatcherQueue.TryEnqueue(
                     () =>
-                    widgetSummary.Orientation = e.TaskbarLocation == TaskbarLocation.Bottom || e.TaskbarLocation == TaskbarLocation.Top ?
+                    widgetSummary.Orientation = isTaskbarHorizontal ?
                     Microsoft.UI.Xaml.Controls.Orientation.Horizontal :
                     Microsoft.UI.Xaml.Controls.Orientation.Vertical);
             }
 
-            if (e.TaskbarLocation == TaskbarLocation.Left || e.TaskbarLocation == TaskbarLocation.Right)
+            if (isTaskbarHorizontal)
+            {
+                int savedOffsetX = Properties.Settings.Default.CustomPosition;
+
+                // -1 means the user didn't set manual position
+                if (savedOffsetX == -1 && e.Reason == TaskbarChangeReason.Alignment)
+                {
+                    Log.Debug("Triggering an animation (hide) due to taskbar alignment change");
+                    // This only to make the widget show an animation :)
+                    widgetSummary.DispatcherQueue.TryEnqueue(() => (host.Content as GridEx).Children.Clear());
+                }
+                else if (savedOffsetX > -1 && e.Reason != TaskbarChangeReason.TabletMode)
+                {
+                    e.Canceled = true;
+                }
+            }
+            else
             {
                 int savedOffsetY = Properties.Settings.Default.CustomPositionY;
 
@@ -192,29 +210,13 @@ namespace AwqatSalaat.WinUI
                     e.Canceled = true;
                 }
             }
-            else
-            {
-                int savedOffsetX = Properties.Settings.Default.CustomPosition;
-
-                // -1 means the user didn't set manual position
-                if (savedOffsetX == -1 && e.Reason == TaskbarChangeReason.Alignment)
-                {
-                    Log.Debug("Triggering an animation (hide) due to taskbar alignment change");
-                    // This only to make the widget show an animation :)
-                    widgetSummary.DispatcherQueue.TryEnqueue(() => (host.Content as GridEx).Children.Clear());
-                }
-                else if (savedOffsetX > -1 && e.Reason != TaskbarChangeReason.TabletMode)
-                {
-                    e.Canceled = true;
-                } 
-            }
         }
 
         private void TaskbarWatcher_TaskbarChangedNotificationCompleted(object sender, TaskbarChangedEventArgs e)
         {
             if (initialized && !destroyed)
             {
-                if (e.TaskbarLocation == TaskbarLocation.Top || e.TaskbarLocation == TaskbarLocation.Bottom)
+                if (e.IsTaskbarHorizontal)
                 {
                     UpdateHorizontalPosition(e.Reason, e.IsTaskbarCentered, e.IsTaskbarWidgetsEnabled);
                 }
@@ -252,31 +254,8 @@ namespace AwqatSalaat.WinUI
         private void WidgetSummary_DisplayModeChanged(DisplayMode displayMode)
         {
             Log.Information($"Display mode changed: {displayMode}");
-            var taskbarLocation = SystemInfos.TaskbarPosition();
-            bool isVerticalTaskbar = taskbarLocation == TaskbarLocation.Left || taskbarLocation == TaskbarLocation.Right;
 
-            if (isVerticalTaskbar)
-            {
-                int height = DefaultWidgetHostHeight;
-
-                if (displayMode is DisplayMode.Compact or DisplayMode.CompactNoCountdown)
-                {
-                    height = CompactWidgetHostHeight;
-                }
-
-                height = (int)Math.Ceiling(dpiScale * height);
-
-                if (height != WidgetHostHeight)
-                {
-                    WidgetHostHeight = height;
-
-                    Log.Debug($"Resizing widget host to new height: {height}");
-                    appWindow.ResizeClient(new SizeInt32(appWindow.Size.Width, WidgetHostHeight));
-
-                    UpdatePosition();
-                }
-            }
-            else
+            if (isTaskbarHorizontal)
             {
                 int width = DefaultWidgetHostWidth;
 
@@ -293,6 +272,27 @@ namespace AwqatSalaat.WinUI
 
                     Log.Debug($"Resizing widget host to new width: {width}");
                     appWindow.ResizeClient(new SizeInt32(WidgetHostWidth, appWindow.Size.Height));
+
+                    UpdatePosition();
+                }
+            }
+            else
+            {
+                int height = DefaultWidgetHostHeight;
+
+                if (displayMode is DisplayMode.Compact or DisplayMode.CompactNoCountdown)
+                {
+                    height = CompactWidgetHostHeight;
+                }
+
+                height = (int)Math.Ceiling(dpiScale * height);
+
+                if (height != WidgetHostHeight)
+                {
+                    WidgetHostHeight = height;
+
+                    Log.Debug($"Resizing widget host to new height: {height}");
+                    appWindow.ResizeClient(new SizeInt32(appWindow.Size.Width, WidgetHostHeight));
 
                     UpdatePosition();
                 }
@@ -322,22 +322,19 @@ namespace AwqatSalaat.WinUI
 
         public void UpdatePosition(bool force = false, TaskbarChangeReason reason = TaskbarChangeReason.None)
         {
-            var taskbarLocation = SystemInfos.TaskbarPosition();
-            bool isVerticalTaskbar = taskbarLocation == TaskbarLocation.Left || taskbarLocation == TaskbarLocation.Right;
-
             if (force &&
-                (isVerticalTaskbar && Properties.Settings.Default.CustomPositionY != -1 ||
-                (!isVerticalTaskbar && Properties.Settings.Default.CustomPosition != -1)))
+                (isTaskbarHorizontal && Properties.Settings.Default.CustomPosition != -1 ||
+                (!isTaskbarHorizontal && Properties.Settings.Default.CustomPositionY != -1)))
             {
                 Log.Information("Resetting widget position to auto mode");
 
-                if (isVerticalTaskbar)
+                if (isTaskbarHorizontal)
                 {
-                    Properties.Settings.Default.CustomPositionY = -1;
+                    Properties.Settings.Default.CustomPosition = -1;
                 }
                 else
                 {
-                    Properties.Settings.Default.CustomPosition = -1; 
+                    Properties.Settings.Default.CustomPositionY = -1;
                 }
 
                 if (Properties.Settings.Default.IsConfigured)
@@ -353,9 +350,8 @@ namespace AwqatSalaat.WinUI
         {
             bool isCentered = SystemInfos.IsTaskBarCentered();
             bool isWidgetsEnabled = SystemInfos.IsTaskBarWidgetsEnabled();
-            TaskbarLocation taskbarLocation = SystemInfos.TaskbarPosition();
 
-            if (taskbarLocation == TaskbarLocation.Top || taskbarLocation == TaskbarLocation.Bottom)
+            if (isTaskbarHorizontal)
             {
                 UpdateHorizontalPosition(changeReason, isCentered, isWidgetsEnabled);
             }
@@ -678,12 +674,10 @@ namespace AwqatSalaat.WinUI
                 host.Content.PointerPressed += Content_PointerPressed;
                 host.Content.PointerReleased += Content_PointerReleased;
                 isDragging = true;
-                var taskbarLocation = SystemInfos.TaskbarPosition();
-                isDraggingVertically = taskbarLocation == TaskbarLocation.Left || taskbarLocation == TaskbarLocation.Right;
                 (host.Content as GridEx).SetCursor(
-                    isDraggingVertically ?
-                    Microsoft.UI.Input.InputSystemCursorShape.SizeNorthSouth :
-                    Microsoft.UI.Input.InputSystemCursorShape.SizeWestEast);
+                    isTaskbarHorizontal ?
+                    Microsoft.UI.Input.InputSystemCursorShape.SizeWestEast :
+                    Microsoft.UI.Input.InputSystemCursorShape.SizeNorthSouth);
 
                 // If the command is triggered from tray menu then we need to make the window focused to receive keyboard events
                 if (!host.HasFocus && hwnd != User32.GetForegroundWindow())
@@ -713,19 +707,19 @@ namespace AwqatSalaat.WinUI
                 }
                 else
                 {
-                    if (isDraggingVertically)
-                    {
-                        int newY = appWindow.Position.Y - Display.CachedSettings.Position.Y;
-                        Log.Information($"New Y offset={newY}; Old position={currentOffsetY}");
-                        currentOffsetY = newY;
-                        Properties.Settings.Default.CustomPositionY = currentOffsetY;
-                    }
-                    else
+                    if (isTaskbarHorizontal)
                     {
                         int newX = appWindow.Position.X - Display.CachedSettings.Position.X;
                         Log.Information($"New X offset={newX}; Old position={currentOffsetX}");
                         currentOffsetX = newX;
                         Properties.Settings.Default.CustomPosition = currentOffsetX;
+                    }
+                    else
+                    {
+                        int newY = appWindow.Position.Y - Display.CachedSettings.Position.Y;
+                        Log.Information($"New Y offset={newY}; Old position={currentOffsetY}");
+                        currentOffsetY = newY;
+                        Properties.Settings.Default.CustomPositionY = currentOffsetY;
                     }
 
                     if (Properties.Settings.Default.IsConfigured)
@@ -778,26 +772,7 @@ namespace AwqatSalaat.WinUI
                 return;
             }
 
-            if (isDraggingVertically)
-            {
-                var displayPosY = Display.CachedSettings.Position.Y;
-                User32.GetCursorPos(out var lpPoint);
-                lpPoint.y -= displayPosY;
-
-                int minCursorY, maxCursorY;
-
-                minCursorY = draggingInnerOffsetY;
-                maxCursorY = trayNotifyRect.top - WidgetHostHeight + draggingInnerOffsetY;
-
-                lpPoint.y = Math.Clamp(lpPoint.y, minCursorY, maxCursorY);
-
-                int delta = lpPoint.y - lastCursorPositionY;
-                int newY = delta + appWindow.Position.Y - displayPosY;
-
-                appWindow.Move(new PointInt32(currentOffsetX, newY));
-                lastCursorPositionY = lpPoint.y;
-            }
-            else
+            if (isTaskbarHorizontal)
             {
                 var displayPosX = Display.CachedSettings.Position.X;
                 User32.GetCursorPos(out var lpPoint);
@@ -825,6 +800,25 @@ namespace AwqatSalaat.WinUI
                 lastCursorPositionX = lpPoint.x;
                 InvalidateElementsAlignment(Properties.Settings.Default.AutoAlignment);
             }
+            else
+            {
+                var displayPosY = Display.CachedSettings.Position.Y;
+                User32.GetCursorPos(out var lpPoint);
+                lpPoint.y -= displayPosY;
+
+                int minCursorY, maxCursorY;
+
+                minCursorY = draggingInnerOffsetY;
+                maxCursorY = trayNotifyRect.top - WidgetHostHeight + draggingInnerOffsetY;
+
+                lpPoint.y = Math.Clamp(lpPoint.y, minCursorY, maxCursorY);
+
+                int delta = lpPoint.y - lastCursorPositionY;
+                int newY = delta + appWindow.Position.Y - displayPosY;
+
+                appWindow.Move(new PointInt32(currentOffsetX, newY));
+                lastCursorPositionY = lpPoint.y;
+            }
 
             // This is necessary to make sure the content can raise keyboard events
             host.Content.Focus(Microsoft.UI.Xaml.FocusState.Programmatic);
@@ -832,7 +826,7 @@ namespace AwqatSalaat.WinUI
 
         public void InvalidateElementsAlignment(bool autoAlign)
         {
-            if (autoAlign)
+            if (autoAlign && isTaskbarHorizontal)
             {
                 User32.GetWindowRect(hwndShell, out RECT taskbarRect);
                 int taskbarWidth = taskbarRect.right - taskbarRect.left;

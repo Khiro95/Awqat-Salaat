@@ -87,8 +87,8 @@ namespace AwqatSalaat.WinUI.Views
         {
             this.isMain = isMain;
             this.DataContext = ViewModel;
-            this.Orientation = SystemInfos.IsTaskBarHorizontal() ? Orientation.Horizontal : Orientation.Vertical;
             this.InitializeComponent();
+            this.Orientation = SystemInfos.IsTaskBarHorizontal() ? Orientation.Horizontal : Orientation.Vertical;
 
             foreach (var item in displayFlyoutSubItem.Items.OfType<RadioMenuFlyoutItem>())
             {
@@ -416,6 +416,16 @@ namespace AwqatSalaat.WinUI.Views
             }
 
             UpdateDisplayMode();
+
+            var taskbarLocation = SystemInfos.TaskbarPosition();
+            flyout.Placement = taskbarLocation switch
+            {
+                TaskbarLocation.Left => FlyoutPlacementMode.Right,
+                TaskbarLocation.Top => FlyoutPlacementMode.Bottom,
+                TaskbarLocation.Right => FlyoutPlacementMode.Left,
+                TaskbarLocation.Bottom => FlyoutPlacementMode.Top,
+                _ => FlyoutPlacementMode.Auto
+            };
         }
 
         protected override Size ArrangeOverride(Size finalSize)

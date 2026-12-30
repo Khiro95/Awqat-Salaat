@@ -333,7 +333,7 @@
         <controls:ToggleButtonEx x:Name="toggle" IsChecked="{x:Bind flyout.IsOpen}" IsThreeState="False" Checked="ToggleButton_Checked" Padding="0" FontSize="12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTextScaleFactorEnabled="False">
             <Grid x:Name="btngrid">
                 <Grid.ContextFlyout>
-                    <controls:MenuFlyoutEx ShouldConstrainToRootBounds="False" SystemBackdrop="{StaticResource DesktopAcrylicSystemBackdrop}">
+                    <controls:MenuFlyoutEx Placement="{x:Bind flyout.Placement}" ShouldConstrainToRootBounds="False" SystemBackdrop="{StaticResource DesktopAcrylicSystemBackdrop}">
                         <MenuFlyoutItem Text="{mk:I18n Key=UI.ContextMenu.Reposition}" Command="{x:Bind app:TaskBarManager.RepositionWidget, Mode=OneTime}"/>
                         <MenuFlyoutItem Text="{mk:I18n Key=UI.ContextMenu.ManualPosition}" Command="{x:Bind app:TaskBarManager.ManuallyPositionWidget, Mode=OneTime}"/>
                         <MenuFlyoutSeparator/>

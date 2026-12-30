@@ -338,6 +338,7 @@ namespace AwqatSalaat.WinUI
         public bool IsTaskbarCentered { get; init; }
         public bool IsTaskbarWidgetsEnabled { get; init; }
         public TaskbarLocation TaskbarLocation { get; init; }
+        public bool IsTaskbarHorizontal => TaskbarLocation == TaskbarLocation.Bottom || TaskbarLocation == TaskbarLocation.Top;
     }
 
     public enum TaskbarChangeReason

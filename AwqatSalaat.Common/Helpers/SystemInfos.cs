@@ -37,9 +37,9 @@ namespace AwqatSalaat.Helpers
 
         public static bool IsTaskBarHorizontal()
         {
-            RECT bounds = GetTaskBarBounds();
+            var taskbarLocation = TaskbarPosition();
 
-            return (bounds.right - bounds.left) > (bounds.bottom - bounds.top);
+            return taskbarLocation == TaskbarLocation.Bottom || taskbarLocation == TaskbarLocation.Top;
         }
 
         public static RECT GetTaskBarBounds()
