@@ -162,7 +162,7 @@ namespace AwqatSalaat.WinUI
 
         private void TaskbarWatcher_TaskbarChangedNotificationStarted(object sender, TaskbarChangedEventArgs e)
         {
-            if (e.IsTaskbarHidden || !initialized || destroyed)
+            if (!initialized || destroyed || e.IsTaskbarHidden && e.Reason is not (TaskbarChangeReason.Size or TaskbarChangeReason.Location))
             {
                 e.Canceled = true;
                 return;
@@ -171,16 +171,11 @@ namespace AwqatSalaat.WinUI
             if (e.Reason == TaskbarChangeReason.Location)
             {
                 isTaskbarHorizontal = e.IsTaskbarHorizontal;
-                ResizeHost();
                 widgetSummary.DispatcherQueue.TryEnqueue(
                     () =>
                     widgetSummary.Orientation = isTaskbarHorizontal ?
                     Microsoft.UI.Xaml.Controls.Orientation.Horizontal :
                     Microsoft.UI.Xaml.Controls.Orientation.Vertical);
-            }
-            else if (e.Reason == TaskbarChangeReason.Size)
-            {
-                ResizeHost();
             }
 
             if (isTaskbarHorizontal)
@@ -221,13 +216,21 @@ namespace AwqatSalaat.WinUI
         {
             if (initialized && !destroyed)
             {
-                if (e.IsTaskbarHorizontal)
+                if (e.Reason is TaskbarChangeReason.Size or TaskbarChangeReason.Location)
                 {
-                    UpdateHorizontalPosition(e.Reason, e.IsTaskbarCentered, e.IsTaskbarWidgetsEnabled);
+                    // resizing will trigger position update
+                    ResizeHost();
                 }
                 else
                 {
-                    UpdateVerticalPosition(e.Reason, e.IsTaskbarCentered, e.IsTaskbarWidgetsEnabled);
+                    if (e.IsTaskbarHorizontal)
+                    {
+                        UpdateHorizontalPosition(e.Reason, e.IsTaskbarCentered, e.IsTaskbarWidgetsEnabled);
+                    }
+                    else
+                    {
+                        UpdateVerticalPosition(e.Reason, e.IsTaskbarCentered, e.IsTaskbarWidgetsEnabled);
+                    }
                 }
             }
         }
@@ -672,17 +675,17 @@ namespace AwqatSalaat.WinUI
                 }
                 else
                 {
-                if (IsRtlUI)
-                {
-                    trayNotifyRect.right = clockElement.CurrentBoundingRectangle.right - displayPosX;
-                }
-                else
-                {
-                    trayNotifyRect.left = clockElement.CurrentBoundingRectangle.left - displayPosX;
-                }
+                    if (IsRtlUI)
+                    {
+                        trayNotifyRect.right = clockElement.CurrentBoundingRectangle.right - displayPosX;
+                    }
+                    else
+                    {
+                        trayNotifyRect.left = clockElement.CurrentBoundingRectangle.left - displayPosX;
+                    }
 
-                trayNotifyRect.top = clockElement.CurrentBoundingRectangle.top - displayPosY;
-            }
+                    trayNotifyRect.top = clockElement.CurrentBoundingRectangle.top - displayPosY; 
+                }
             }
             
             Log.Debug("System tray rect: {@trayRect}", trayNotifyRect);

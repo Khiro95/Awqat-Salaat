@@ -23,6 +23,9 @@ namespace AwqatSalaat.WinUI
             // we need even more time because the final position of the button
             // is only known after the end of its translation animation
             private const int AlignmentChangeLongDelay = 360;
+            // It was found that reading taskbar's rect immediately after
+            // changing its size may yield the old size, so we wait a little
+            private const int SizeChangeDelay = 200;
 
             public readonly DateTime Time = DateTime.Now;
             public readonly TaskbarChangeReason Reason;
@@ -37,6 +40,10 @@ namespace AwqatSalaat.WinUI
                 if (Reason == TaskbarChangeReason.Alignment)
                 {
                     Delay = eventArgs.IsTaskbarWidgetsEnabled ? AlignmentChangeLongDelay : AlignmentChangeShortDelay;
+                }
+                else if (Reason == TaskbarChangeReason.Size)
+                {
+                    Delay = SizeChangeDelay;
                 }
             }
 
