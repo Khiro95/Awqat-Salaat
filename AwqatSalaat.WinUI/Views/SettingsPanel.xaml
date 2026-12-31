@@ -155,6 +155,9 @@
                             <ctrl:SettingsItem Header="{mk:I18n Key=UI.Settings.EnableCompactMode}" Description="{mk:I18n Key=UI.Settings.EnableCompactModeDescription}" IsEnabled="{x:Bind ViewModel.Realtime.ShowCountdown, Mode=OneWay}">
                                 <ToggleSwitch x:Name="compactModeToggle" IsOn="{x:Bind ViewModel.Realtime.UseCompactMode}" OnContent="{mk:I18n Key=UI.Controls.Toggle.On}" OffContent="{mk:I18n Key=UI.Controls.Toggle.Off}"/>
                             </ctrl:SettingsItem>
+                            <ctrl:SettingsItem Header="{mk:I18n Key=UI.Settings.CompactHorizontalFull}" Description="{mk:I18n Key=UI.Settings.CompactHorizontalFullDescription}" IsEnabled="{x:Bind ViewModel.Realtime.ShowCountdown, Mode=OneWay}">
+                                <ToggleSwitch IsOn="{x:Bind ViewModel.Realtime.IsCompactHorizontalFull}" OnContent="{mk:I18n Key=UI.Controls.Toggle.On}" OffContent="{mk:I18n Key=UI.Controls.Toggle.Off}"/>
+                            </ctrl:SettingsItem>
                             <ctrl:SettingsItem Header="{mk:I18n Key=UI.Settings.AutoAlignment}" Description="{mk:I18n Key=UI.Settings.AutoAlignmentDescription}">
                                 <ToggleSwitch IsOn="{x:Bind ViewModel.Realtime.AutoAlignment}" OnContent="{mk:I18n Key=UI.Controls.Toggle.On}" OffContent="{mk:I18n Key=UI.Controls.Toggle.Off}"/>
                             </ctrl:SettingsItem>

@@ -25,7 +25,8 @@
             </ResourceDictionary.MergedDictionaries>
 
             <GridLength x:Key="ZeroGridLength">0</GridLength>
-            <GridLength x:Key="MaxGridLength">54</GridLength>
+            <GridLength x:Key="DefaultMaxGridLength">50</GridLength>
+            <GridLength x:Key="CountdownMaxGridLength">54</GridLength>
             <GridLength x:Key="StarGridLength">*</GridLength>
             <Thickness x:Key="ZeroThickness">0</Thickness>
             <HorizontalAlignment x:Key="StretchAlignment">Stretch</HorizontalAlignment>
@@ -135,7 +136,7 @@
                         </ObjectAnimationUsingKeyFrames>
                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="col2" Storyboard.TargetProperty="Width" Duration="0:0:9" RepeatBehavior="Forever">
                             <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ZeroGridLength}"/>
-                            <DiscreteObjectKeyFrame KeyTime="0:0:5" Value="{StaticResource MaxGridLength}"/>
+                            <DiscreteObjectKeyFrame KeyTime="0:0:5" Value="{StaticResource CountdownMaxGridLength}"/>
                         </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
                 </VisualState>
@@ -177,6 +178,43 @@
                             <LinearInt32KeyFrame Value="1"/>
                         </Int32AnimationUsingKeyFrames>
                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="row2" Storyboard.TargetProperty="Height" Duration="0">
+                            <DiscreteObjectKeyFrame Value="{StaticResource ZeroGridLength}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="CompactHorizontalFull">
+                    <Storyboard>
+                        <Int32AnimationUsingKeyFrames Storyboard.TargetName="timeTB" Storyboard.TargetProperty="(Grid.Column)" Duration="0">
+                            <LinearInt32KeyFrame Value="2"/>
+                        </Int32AnimationUsingKeyFrames>
+                        <Int32AnimationUsingKeyFrames Storyboard.TargetName="timeTB" Storyboard.TargetProperty="(Grid.Row)" Duration="0">
+                            <LinearInt32KeyFrame Value="0"/>
+                        </Int32AnimationUsingKeyFrames>
+                        <Int32AnimationUsingKeyFrames Storyboard.TargetName="afterTB" Storyboard.TargetProperty="(Grid.Column)" Duration="0">
+                            <LinearInt32KeyFrame Value="3"/>
+                        </Int32AnimationUsingKeyFrames>
+                        <Int32AnimationUsingKeyFrames Storyboard.TargetName="afterTB" Storyboard.TargetProperty="(Grid.Row)" Duration="0">
+                            <LinearInt32KeyFrame Value="0"/>
+                        </Int32AnimationUsingKeyFrames>
+                        <Int32AnimationUsingKeyFrames Storyboard.TargetName="countdownSP" Storyboard.TargetProperty="(Grid.Column)" Duration="0">
+                            <LinearInt32KeyFrame Value="4"/>
+                        </Int32AnimationUsingKeyFrames>
+                        <Int32AnimationUsingKeyFrames Storyboard.TargetName="countdownSP" Storyboard.TargetProperty="(Grid.Row)" Duration="0">
+                            <LinearInt32KeyFrame Value="0"/>
+                        </Int32AnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="row2" Storyboard.TargetProperty="Height" Duration="0">
+                            <DiscreteObjectKeyFrame Value="{StaticResource ZeroGridLength}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="col2" Storyboard.TargetProperty="Width" Duration="0">
+                            <DiscreteObjectKeyFrame Value="{StaticResource DefaultMaxGridLength}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="col3" Storyboard.TargetProperty="Width" Duration="0">
+                            <DiscreteObjectKeyFrame Value="{StaticResource DefaultMaxGridLength}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="col4" Storyboard.TargetProperty="Width" Duration="0">
+                            <DiscreteObjectKeyFrame Value="{StaticResource CountdownMaxGridLength}"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="gap" Storyboard.TargetProperty="Width" Duration="0">
                             <DiscreteObjectKeyFrame Value="{StaticResource ZeroGridLength}"/>
                         </ObjectAnimationUsingKeyFrames>
                     </Storyboard>
@@ -252,6 +290,8 @@
                                 <ColumnDefinition x:Name="col1" Width="50" MaxWidth="50"/>
                                 <ColumnDefinition x:Name="gap" Width="6" MaxWidth="6"/>
                                 <ColumnDefinition x:Name="col2" Width="54" MaxWidth="54"/>
+                                <ColumnDefinition x:Name="col3" Width="0" MaxWidth="40"/>
+                                <ColumnDefinition x:Name="col4" Width="0" MaxWidth="54"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition x:Name="row1"/>
@@ -273,7 +313,7 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1" FlowDirection="LeftToRight">
+                            <StackPanel x:Name="countdownSP" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="2" Grid.Row="1" FlowDirection="LeftToRight">
                                 <TextBlock Text="+" d:Visibility="Visible">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">

@@ -275,7 +275,10 @@ namespace AwqatSalaat.WinUI.Views
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName is nameof(Properties.Settings.ShowCountdown) or nameof(Properties.Settings.UseCompactMode))
+            if (e.PropertyName
+                is nameof(Properties.Settings.ShowCountdown)
+                or nameof(Properties.Settings.UseCompactMode)
+                or nameof(Properties.Settings.IsCompactHorizontalFull))
             {
                 flyout?.DisableLightDismissTemporarily();
                 UpdateDisplayMode();
@@ -404,7 +407,7 @@ namespace AwqatSalaat.WinUI.Views
         {
             if (Orientation == Orientation.Horizontal)
             {
-                Margin = SystemInfos.IsWindows11_OrLater ? new Thickness(4, 4, 4, 4) : new Thickness(4, 0, 4, 0);
+                Margin = SystemInfos.IsWindows11_OrLater ? new Thickness(4, 2, 4, 2) : new Thickness(4, 0, 4, 0);
                 MaxHeight = 40;
                 ClearValue(MaxWidthProperty);
             }
@@ -456,9 +459,11 @@ namespace AwqatSalaat.WinUI.Views
 
             if (shouldBeCompactHorizontally)
             {
-                displayMode = ViewModel.WidgetSettings.Realtime.ShowCountdown
-                    ? DisplayMode.CompactHorizontal
-                    : DisplayMode.CompactHorizontalNoCountdown;
+                displayMode = !ViewModel.WidgetSettings.Realtime.ShowCountdown
+                    ? DisplayMode.CompactHorizontalNoCountdown
+                    : ViewModel.WidgetSettings.Realtime.IsCompactHorizontalFull
+                        ? DisplayMode.CompactHorizontalFull
+                        : DisplayMode.CompactHorizontal;
             }
             else if (!ViewModel.WidgetSettings.Realtime.ShowCountdown)
             {
@@ -667,6 +672,7 @@ namespace AwqatSalaat.WinUI.Views
         Compact,
         CompactNoCountdown,
         CompactHorizontal,
+        CompactHorizontalFull,
         CompactHorizontalNoCountdown
     }
 }

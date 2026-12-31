@@ -25,6 +25,7 @@ namespace AwqatSalaat.WinUI
         private const int DefaultWidgetHostHeight = 90; // 82 for the button (2 for borders) + 4 for top margin + 4 for bottom margin
         private const int CompactWidgetHostWidth = 70; // 62 for the button (2 for borders) + 4 for left margin + 4 for right margin
         private const int CompactWidgetHostHeight = 50; // 42 for the button (2 for borders) + 4 for top margin + 4 for bottom margin
+        private const int CompactFullWidgetHostWidth = 210; // 202 for the button (2 for borders) + 4 for left margin + 4 for right margin
 
         private static readonly bool IsRtlUI = System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
         private static readonly string SecondaryClockClassName = SystemInfos.IsWindows10 ? "ClockButton" : "SystemTray.OmniButton";
@@ -270,6 +271,10 @@ namespace AwqatSalaat.WinUI
                 if (displayMode is DisplayMode.Compact or DisplayMode.CompactNoCountdown)
                 {
                     width = CompactWidgetHostWidth;
+                }
+                else if (displayMode == DisplayMode.CompactHorizontalFull)
+                {
+                    width = CompactFullWidgetHostWidth;
                 }
 
                 width = (int)Math.Ceiling(dpiScale * width);

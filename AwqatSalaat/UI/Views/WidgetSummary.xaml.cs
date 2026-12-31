@@ -132,7 +132,9 @@ namespace AwqatSalaat.UI.Views
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Properties.Settings.ShowCountdown) || e.PropertyName == nameof(Properties.Settings.UseCompactMode))
+            if (e.PropertyName == nameof(Properties.Settings.ShowCountdown)
+                || e.PropertyName == nameof(Properties.Settings.UseCompactMode)
+                || e.PropertyName == nameof(Properties.Settings.IsCompactHorizontalFull))
             {
                 UpdateDisplayMode();
             }
@@ -232,9 +234,11 @@ namespace AwqatSalaat.UI.Views
 
             if (shouldBeCompactHorizontally)
             {
-                displayMode = ViewModel.WidgetSettings.Realtime.ShowCountdown
-                    ? DisplayMode.CompactHorizontal
-                    : DisplayMode.CompactHorizontalNoCountdown;
+                displayMode = !ViewModel.WidgetSettings.Realtime.ShowCountdown
+                    ? DisplayMode.CompactHorizontalNoCountdown
+                    : ViewModel.WidgetSettings.Realtime.IsCompactHorizontalFull
+                        ? DisplayMode.CompactHorizontalFull
+                        : DisplayMode.CompactHorizontal;
             }
             else if (!ViewModel.WidgetSettings.Realtime.ShowCountdown)
             {
@@ -314,6 +318,7 @@ namespace AwqatSalaat.UI.Views
         Compact,
         CompactNoCountdown,
         CompactHorizontal,
+        CompactHorizontalFull,
         CompactHorizontalNoCountdown
     }
 }

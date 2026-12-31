@@ -1270,5 +1270,17 @@ namespace AwqatSalaat.Properties {
                 this["CustomPositionY"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool IsCompactHorizontalFull {
+            get {
+                return ((bool)(this["IsCompactHorizontalFull"]));
+            }
+            set {
+                this["IsCompactHorizontalFull"] = value;
+            }
+        }
     }
 }

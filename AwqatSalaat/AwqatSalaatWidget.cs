@@ -18,6 +18,7 @@ namespace AwqatSalaat
     {
         private const int DefaultWidth = 118;
         private const int CompactWidth = 60;
+        private const int CompactFullWidth = 212;
 
         private readonly WidgetSummary uiElement;
 
@@ -92,6 +93,10 @@ namespace AwqatSalaat
                 if (displayMode == DisplayMode.Compact || displayMode == DisplayMode.CompactNoCountdown)
                 {
                     width = CompactWidth; 
+                }
+                else if (displayMode == DisplayMode.CompactHorizontalFull)
+                {
+                    width = CompactFullWidth;
                 }
                 else
                 {

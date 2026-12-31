@@ -879,4 +879,10 @@
   <data name="UI.Settings.AudioVolumeDescription" xml:space="preserve">
     <value>تعديل مستوى الصوت للوسائط الصوتية المشغلة</value>
   </data>
+  <data name="UI.Settings.CompactHorizontalFull" xml:space="preserve">
+    <value>إظهار السطر كاملا في على شريط المهام الصغير</value>
+  </data>
+  <data name="UI.Settings.CompactHorizontalFullDescription" xml:space="preserve">
+    <value>إظهار جميع العناصر في سطر واحد طويل عندما يكون شريط المهام صغيرا</value>
+  </data>
 </root>

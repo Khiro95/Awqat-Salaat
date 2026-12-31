@@ -1237,6 +1237,24 @@ namespace AwqatSalaat.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show full row on small taskbar.
+        /// </summary>
+        public static string UI_Settings_CompactHorizontalFull {
+            get {
+                return ResourceManager.GetString("UI.Settings.CompactHorizontalFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show all elements in one long row on small taskbar.
+        /// </summary>
+        public static string UI_Settings_CompactHorizontalFullDescription {
+            get {
+                return ResourceManager.GetString("UI.Settings.CompactHorizontalFullDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Confirm.
         /// </summary>
         public static string UI_Settings_Confirm {
