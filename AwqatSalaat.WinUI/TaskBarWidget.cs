@@ -28,6 +28,7 @@ namespace AwqatSalaat.WinUI
 
         private static readonly bool IsRtlUI = System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
         private static readonly string SecondaryClockClassName = SystemInfos.IsWindows10 ? "ClockButton" : "SystemTray.OmniButton";
+        private static readonly string SecondaryClockClassNameAlt = "SystemTray.AccentButton";
 
         private static int instancesCount;
 
@@ -642,14 +643,35 @@ namespace AwqatSalaat.WinUI
         {
             User32.GetWindowRect(hwndTrayNotify, out RECT trayNotifyRect);
 
+            var displayPosX = Display.CachedSettings.Position.X;
+            var displayPosY = Display.CachedSettings.Position.Y;
+
             // In secondary displays there is no tray area, so we set the values of system clock
             if (hwndTrayNotify == IntPtr.Zero)
             {
                 Log.Debug("There is no system tray area, use clock element instead");
                 var clockElement = await taskbarWatcher.GetAutomationElementByClassNameAsync(SecondaryClockClassName);
-                var displayPosX = Display.CachedSettings.Position.X;
-                var displayPosY = Display.CachedSettings.Position.Y;
 
+                if (clockElement is null && SystemInfos.IsWindows11_OrLater)
+                {
+                    Log.Debug("Couldn't find clock element, trying the alternative class name...");
+                    clockElement = await taskbarWatcher.GetAutomationElementByClassNameAsync(SecondaryClockClassNameAlt);
+                }
+
+                if (clockElement is null)
+                {
+                    // fallback to the edge of the taskbar
+                    Log.Debug("Couldn't find clock element, fallback to the edge of the taskbar");
+                    User32.GetWindowRect(hwndShell, out RECT taskbarRect);
+                    trayNotifyRect = new RECT
+                    {
+                        left = (IsRtlUI ? taskbarRect.left : taskbarRect.right) - displayPosX,
+                        right = (IsRtlUI ? taskbarRect.right : taskbarRect.left) - displayPosX,
+                        top = taskbarRect.bottom - displayPosY
+                    };
+                }
+                else
+                {
                 if (IsRtlUI)
                 {
                     trayNotifyRect.right = clockElement.CurrentBoundingRectangle.right - displayPosX;
@@ -660,6 +682,7 @@ namespace AwqatSalaat.WinUI
                 }
 
                 trayNotifyRect.top = clockElement.CurrentBoundingRectangle.top - displayPosY;
+            }
             }
             
             Log.Debug("System tray rect: {@trayRect}", trayNotifyRect);
