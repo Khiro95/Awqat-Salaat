@@ -76,6 +76,17 @@
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
+            <ResourceDictionary x:Key="OverridesForCustomToggleBackground">
+                <ResourceDictionary.ThemeDictionaries>
+                    <ResourceDictionary x:Key="Light">
+                        <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="ControlFillColorTransparentBrush" />
+                    </ResourceDictionary>
+                    <ResourceDictionary x:Key="Default">
+                        <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="ControlFillColorTransparentBrush" />
+                    </ResourceDictionary>
+                </ResourceDictionary.ThemeDictionaries>
+            </ResourceDictionary>
+
             <GridLength x:Key="ZeroGridLength">0</GridLength>
             <GridLength x:Key="DefaultMaxGridLength">50</GridLength>
             <GridLength x:Key="CountdownMaxGridLength">54</GridLength>
@@ -375,6 +386,14 @@
                 Visibility="{x:Bind ViewModel.WidgetSettings.Realtime.TaskbarButtonBackgroundType, Converter={StaticResource EnumEqualityToVisibilityConverter}, ConverterParameter=SolidColor, Mode=OneWay}"
                 CornerRadius="{ThemeResource ControlCornerRadius}"/>
         <controls:ToggleButtonEx x:Name="toggle" IsChecked="{x:Bind flyout.IsOpen}" IsThreeState="False" Checked="ToggleButton_Checked" Padding="0" FontSize="12" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTextScaleFactorEnabled="False">
+            <controls:ToggleButtonEx.Resources>
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Light"/>
+                        <ResourceDictionary x:Key="Default"/>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </controls:ToggleButtonEx.Resources>
             <Grid x:Name="btngrid">
                 <Grid.ContextFlyout>
                     <controls:MenuFlyoutEx Placement="{x:Bind flyout.Placement}" ShouldConstrainToRootBounds="False" SystemBackdrop="{StaticResource DesktopAcrylicSystemBackdrop}">

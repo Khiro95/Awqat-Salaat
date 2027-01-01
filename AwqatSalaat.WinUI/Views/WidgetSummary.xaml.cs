@@ -105,6 +105,7 @@ namespace AwqatSalaat.WinUI.Views
             UpdateDirection();
             UpdateNotificationSound();
             InvalidateOrientation();
+            InvalidateToggleButtonThemeDictionaries();
         }
 
         // The view model outlives this control, so the subscriptions must be released explicitly when the widget is destroyed
@@ -294,6 +295,47 @@ namespace AwqatSalaat.WinUI.Views
             else if (e.PropertyName == nameof(Properties.Settings.ShortTimePattern))
             {
                 Bindings.Update();
+            }
+            else if (e.PropertyName == nameof(Properties.Settings.TaskbarButtonBackgroundType))
+            {
+                InvalidateToggleButtonThemeDictionaries();
+            }
+        }
+
+        private void InvalidateToggleButtonThemeDictionaries()
+        {
+            // When the user selects a custom background for the taskbar button,
+            // the ToggleButton's background of Checked state is hidden
+            // to make the pure background visible.
+            if (ViewModel.WidgetSettings.Realtime.TaskbarButtonBackgroundType != Configurations.WidgetButtonBackgroundType.None)
+            {
+                var dictionary = this.Resources["OverridesForCustomToggleBackground"] as ResourceDictionary;
+
+                foreach (var kv in dictionary.ThemeDictionaries)
+                {
+                    if (toggle.Resources.ThemeDictionaries.ContainsKey(kv.Key))
+                    {
+                        var thDict = (ResourceDictionary)toggle.Resources.ThemeDictionaries[kv.Key];
+
+                        foreach (var item in (ResourceDictionary)kv.Value)
+                        {
+                            thDict[item.Key] = item.Value;
+                        }
+                    }
+                }
+
+                // Reload the theme to apply the changes
+                ThemeHelper.ReloadElementTheme(this, this.RequestedTheme);
+            }
+            else
+            {
+                foreach (var kv in toggle.Resources.ThemeDictionaries)
+                {
+                    (kv.Value as ResourceDictionary)?.Clear();
+                }
+
+                // Reload the theme to apply the changes
+                ThemeHelper.ReloadElementTheme(this, this.RequestedTheme);
             }
         }
 
