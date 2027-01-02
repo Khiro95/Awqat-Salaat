@@ -48,6 +48,7 @@ namespace AwqatSalaat.WinUI
         private AppWindow appWindow;
         private WidgetSummary widgetSummary;
         private DesktopWindowXamlSource host;
+        private GridEx hostContent;
         private WndProc wndProc;
         private int WidgetHostWidth;
         private int WidgetHostHeight;
@@ -131,11 +132,12 @@ namespace AwqatSalaat.WinUI
             host.SiteBridge.ResizePolicy = Microsoft.UI.Content.ContentSizePolicy.ResizeContentToParentWindow;
             widgetSummary = new WidgetSummary(isMain);
             widgetSummary.DisplayModeChanged += WidgetSummary_DisplayModeChanged;
-            host.Content = new GridEx
+            hostContent = new GridEx
             {
                 Children = { widgetSummary },
                 Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Colors.Transparent)
             };
+            host.Content = hostContent;
 
             InjectIntoTaskbar();
 
@@ -188,7 +190,7 @@ namespace AwqatSalaat.WinUI
                 {
                     Log.Debug("Triggering an animation (hide) due to taskbar alignment change");
                     // This only to make the widget show an animation :)
-                    widgetSummary.DispatcherQueue.TryEnqueue(() => (host.Content as GridEx).Children.Clear());
+                    widgetSummary.DispatcherQueue.TryEnqueue(() => hostContent.Children.Clear());
                 }
                 else if (savedOffsetX > -1 && e.Reason != TaskbarChangeReason.TabletMode)
                 {
@@ -204,7 +206,7 @@ namespace AwqatSalaat.WinUI
                 {
                     Log.Debug("Triggering an animation (hide) due to taskbar alignment change");
                     // This only to make the widget show an animation :)
-                    widgetSummary.DispatcherQueue.TryEnqueue(() => (host.Content as GridEx).Children.Clear());
+                    widgetSummary.DispatcherQueue.TryEnqueue(() => (hostContent as GridEx).Children.Clear());
                 }
                 else if (savedOffsetY > -1 && e.Reason != TaskbarChangeReason.TabletMode)
                 {
@@ -514,12 +516,10 @@ namespace AwqatSalaat.WinUI
                 InvalidateElementsAlignment(Properties.Settings.Default.AutoAlignment);
 
                 // This only to make the widget show an animation :)
-                var grid = host.Content as GridEx;
-
-                if (changeReason == TaskbarChangeReason.Alignment || grid.Children.Count == 0)
+                if (changeReason == TaskbarChangeReason.Alignment || hostContent.Children.Count == 0)
                 {
                     Log.Debug("Triggering an animation (show) due to taskbar alignment change");
-                    grid.Children.Add(widgetSummary);
+                    hostContent.Children.Add(widgetSummary);
                 }
             });
         }
@@ -622,12 +622,10 @@ namespace AwqatSalaat.WinUI
             widgetSummary.DispatcherQueue.TryEnqueue(() =>
             {
                 // This only to make the widget show an animation :)
-                var grid = host.Content as GridEx;
-
-                if (changeReason == TaskbarChangeReason.Alignment || grid.Children.Count == 0)
+                if (changeReason == TaskbarChangeReason.Alignment || hostContent.Children.Count == 0)
                 {
                     Log.Debug("Triggering an animation (show) due to taskbar alignment change");
-                    grid.Children.Add(widgetSummary);
+                    hostContent.Children.Add(widgetSummary);
                 }
             });
         }
@@ -705,11 +703,11 @@ namespace AwqatSalaat.WinUI
                 Log.Information("Start dragging widget");
                 widgetSummary.IsHitTestVisible = false;
                 User32.SetCursorPos(appWindow.Position.X + appWindow.Size.Width / 2, appWindow.Position.Y + appWindow.Size.Height / 2);
-                host.Content.KeyUp += Content_KeyUp;
-                host.Content.PointerPressed += Content_PointerPressed;
-                host.Content.PointerReleased += Content_PointerReleased;
+                hostContent.KeyUp += Content_KeyUp;
+                hostContent.PointerPressed += Content_PointerPressed;
+                hostContent.PointerReleased += Content_PointerReleased;
                 isDragging = true;
-                (host.Content as GridEx).SetCursor(
+                hostContent.SetCursor(
                     isTaskbarHorizontal ?
                     Microsoft.UI.Input.InputSystemCursorShape.SizeWestEast :
                     Microsoft.UI.Input.InputSystemCursorShape.SizeNorthSouth);
@@ -728,12 +726,12 @@ namespace AwqatSalaat.WinUI
             {
                 Log.Information("End dragging widget");
                 isDragging = false;
-                host.Content.ReleasePointerCaptures();
-                host.Content.KeyUp -= Content_KeyUp;
-                host.Content.PointerMoved -= Content_PointerMoved;
-                host.Content.PointerPressed -= Content_PointerPressed;
-                host.Content.PointerReleased -= Content_PointerReleased;
-                (host.Content as GridEx).ResetCursor();
+                hostContent.ReleasePointerCaptures();
+                hostContent.KeyUp -= Content_KeyUp;
+                hostContent.PointerMoved -= Content_PointerMoved;
+                hostContent.PointerPressed -= Content_PointerPressed;
+                hostContent.PointerReleased -= Content_PointerReleased;
+                hostContent.ResetCursor();
                 widgetSummary.IsHitTestVisible = true;
                 
                 if (revert)
@@ -784,8 +782,8 @@ namespace AwqatSalaat.WinUI
         private void Content_PointerPressed(object sender, PointerRoutedEventArgs e)
         {
             e.Handled = true;
-            host.Content.PointerMoved += Content_PointerMoved;
-            host.Content.CapturePointer(e.Pointer);
+            hostContent.PointerMoved += Content_PointerMoved;
+            hostContent.CapturePointer(e.Pointer);
             User32.GetCursorPos(out var lpPoint);
             // The order is VERY IMPORTANT!
             draggingInnerOffsetX = lpPoint.x - appWindow.Position.X;
@@ -856,7 +854,7 @@ namespace AwqatSalaat.WinUI
             }
 
             // This is necessary to make sure the content can raise keyboard events
-            host.Content.Focus(Microsoft.UI.Xaml.FocusState.Programmatic);
+            hostContent.Focus(Microsoft.UI.Xaml.FocusState.Programmatic);
         }
 
         public void InvalidateElementsAlignment(bool autoAlign)
